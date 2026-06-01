@@ -805,15 +805,15 @@ export default function Home() {
                 <div className="flex flex-col items-center text-center" id="active-speaker-presenter">
                   
                   {/* Speaker Details */}
-                  <div className="mb-4" id="presenter-meta">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-1 flex items-center justify-center gap-2">
-                      <User className="w-5.5 h-5.5 text-amber-500" />
+                  <div className="mb-4 flex flex-col items-center text-center" id="presenter-meta">
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-300 mb-2.5 flex items-center justify-center gap-2">
+                      <User className="w-5 h-5 text-slate-400" />
                       {activeSpeaker.name}
                     </h2>
-                    <p className="text-sm font-medium text-slate-400 flex items-center justify-center gap-1.5">
-                      <FileText className="w-4 h-4 text-slate-500" />
-                      {activeSpeaker.topic}
-                    </p>
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 font-bold text-sm sm:text-base shadow-[0_0_15px_rgba(245,158,11,0.05)]" id="presenter-meta-topic">
+                      <FileText className="w-4 h-4 text-amber-500/80" />
+                      <span>{activeSpeaker.topic}</span>
+                    </div>
                   </div>
 
                   {/* Gigantic Tabular Digital Clock display */}
@@ -1465,11 +1465,15 @@ export default function Home() {
             {/* Massively Gigantic Central digital stopwatch readout */}
             <div className="flex-1 flex flex-col items-center justify-center text-center my-6" id="projector-digits-view">
               
-              <div className="mb-6 max-w-5xl" id="projector-speaker-text">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-2 opacity-95">
+              <div className="mb-6 max-w-5xl text-center" id="projector-speaker-text">
+                <span className="text-[10px] sm:text-xs font-black tracking-widest text-slate-400 uppercase block mb-1">
+                  PALESTRANTE ATIVO
+                </span>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-1">
                   {activeSpeaker.name}
-                </h1>
-                <p className="text-lg sm:text-xl md:text-2xl font-semibold opacity-70">
+                </h2>
+                <div className="h-0.5 w-16 bg-amber-500/30 mx-auto my-3.5 rounded"></div>
+                <p className="text-xl sm:text-3xl md:text-4xl font-extrabold text-amber-400 drop-shadow-[0_0_20px_rgba(245,158,11,0.3)] leading-snug">
                   {activeSpeaker.topic}
                 </p>
               </div>
@@ -1513,6 +1517,22 @@ export default function Home() {
                 </button>
 
                 {/* Adjustments */}
+                <button
+                  onClick={() => adjustTime(-300)}
+                  disabled={isQuickTimerActive ? quickRemainingSeconds <= 300 : activeSpeaker.remainingSeconds <= 300 && activeSpeaker.remainingSeconds >= 0}
+                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all text-xs border border-white/5 font-bold active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+                  title="Remover 5 minutos"
+                >
+                  -5 min
+                </button>
+                <button
+                  onClick={() => adjustTime(-60)}
+                  disabled={isQuickTimerActive ? quickRemainingSeconds <= 60 : activeSpeaker.remainingSeconds <= 60 && activeSpeaker.remainingSeconds >= 0}
+                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all text-xs border border-white/5 font-bold active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+                  title="Remover 1 minuto"
+                >
+                  -1 min
+                </button>
                 <button
                   onClick={() => adjustTime(60)}
                   className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all text-xs border border-white/5 font-bold active:scale-95"
