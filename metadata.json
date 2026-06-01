@@ -1,0 +1,6 @@
+{
+  "name": "Cronômetro para Palestrantes",
+  "description": "Gerenciador simples e intuitivo de tempo e palestrantes para eventos e reuniões.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
