@@ -9,6 +9,12 @@
   .animate-pulse-slow {
     animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
+  .animate-bg-alert {
+    animation: bg-alert-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .animate-timer-alert {
+    animation: timer-alert-pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
 }
 
 @keyframes pulse {
@@ -17,5 +23,29 @@
   }
   50% {
     opacity: .5;
+  }
+}
+
+@keyframes timer-alert-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    color: #ef4444;
+    text-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.98);
+    color: #f87171;
+    text-shadow: none;
+  }
+}
+
+@keyframes bg-alert-pulse {
+  0%, 100% {
+    background-color: #1a0505;
+  }
+  50% {
+    background-color: #3f0909;
   }
 }

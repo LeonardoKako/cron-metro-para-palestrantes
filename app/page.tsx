@@ -628,7 +628,7 @@ export default function Home() {
         border: 'border-red-500/30',
         indicator: 'bg-red-500 animate-pulse',
         text: 'text-red-200',
-        timerText: 'text-red-500 font-bold drop-shadow-[0_0_35px_rgba(239,68,68,0.2)]',
+        timerText: 'text-red-500 font-bold drop-shadow-[0_0_35px_rgba(239,68,68,0.2)] animate-timer-alert',
         badge: 'bg-red-500/20 text-red-400 border-red-500/30 animate-pulse',
         badgeText: 'TEMPO EXCEDIDO!',
         progress: 'bg-red-500',
@@ -1416,7 +1416,7 @@ export default function Home() {
             transition={{ duration: 0.3 }}
             className={`fixed inset-0 z-50 flex flex-col justify-between p-12 transition-all select-none ${
               activeSpeaker.remainingSeconds < 0 
-                ? 'bg-red-950 text-white animate-pulse-slow' 
+                ? 'animate-bg-alert text-white' 
                 : activeSpeaker.remainingSeconds <= 30 
                   ? 'bg-rose-950 text-rose-50 border-[16px] border-rose-600' 
                   : activeSpeaker.remainingSeconds <= 120 
@@ -1480,7 +1480,9 @@ export default function Home() {
 
               <div id="projector-watch-digits">
                 {/* Monospace layout so clock coordinates don't wiggle */}
-                <span className="font-mono text-[14vw] sm:text-[16vw] font-black leading-none tracking-tighter block tabular-nums drop-shadow-lg">
+                <span className={`font-mono text-[14vw] sm:text-[16vw] font-black leading-none tracking-tighter block tabular-nums drop-shadow-lg ${
+                  activeSpeaker.remainingSeconds < 0 ? 'animate-timer-alert' : ''
+                }`}>
                   {formatTime(activeSpeaker.remainingSeconds).formatted}
                 </span>
               </div>
